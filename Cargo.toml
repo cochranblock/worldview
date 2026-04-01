@@ -1,0 +1,27 @@
+# Unlicense — cochranblock.org
+# Contributors: GotEmCoach, KOVA, Claude Opus 4.6, Google Gemini Pro 3
+
+[package]
+name = "worldview"
+version = "0.1.0"
+edition = "2024"
+description = "Live C2 terminal broadcast with real-time OPSEC redaction. Pure Rust. Zero JS. Streams tmux panes through regex scrubber to the web via WASM."
+license = "Unlicense"
+repository = "https://github.com/cochranblock/worldview"
+keywords = ["terminal", "broadcast", "opsec", "redaction", "tmux"]
+categories = ["command-line-utilities", "web-programming"]
+
+[dependencies]
+axum = { version = "0.7", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+regex = "1"
+tower-http = { version = "0.5", features = ["fs", "cors"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
